@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#185079">
+  <title>Screen in Your Hand</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="student-page">
+  <section id="join-view" class="join-view">
+    <p class="eyebrow">Smart classroom · Group 4</p>
+    <h1>Screen in Your Hand</h1>
+    <p class="join-lead">Follow the lecture slide on your own phone. Zoom in, read the captions, and ask for more time without raising your hand.</p>
+    <button id="join-button" class="primary-button wide-button">Join class</button>
+    <p class="quiet-note">No app, no name. Your taps stay anonymous.</p>
+  </section>
+
+  <main id="class-view" class="class-view" hidden>
+    <header class="slide-status">
+      <span id="slide-position" class="status-pill">Waiting for slides</span>
+      <button id="back-to-live-button" class="link-button" hidden>Back to live ›</button>
+    </header>
+
+    <div id="slide-frame" class="slide-frame">
+      <img id="slide-image" alt="Lecture slide" draggable="false" hidden>
+      <p id="empty-message" class="empty-message">Waiting for the lecturer to share the slides…</p>
+    </div>
+
+    <div class="viewer-controls">
+      <button id="previous-slide-button" class="icon-button" aria-label="Previous slide">‹</button>
+      <button id="zoom-out-button" class="icon-button" aria-label="Zoom out">−</button>
+      <span id="zoom-level" class="zoom-level">100%</span>
+      <button id="zoom-in-button" class="icon-button" aria-label="Zoom in">+</button>
+      <button id="next-slide-button" class="icon-button" aria-label="Next slide">›</button>
+    </div>
+
+    <p id="caption-bar" class="caption-bar" hidden></p>
+
+    <div class="action-row">
+      <button id="slow-down-button" class="primary-button">Slow down</button>
+      <button id="mark-button" class="secondary-button">Mark this moment</button>
+    </div>
+
+    <button id="moments-button" class="link-button moments-link">My marked moments (0)</button>
+    <p id="connection-status" class="connection-status" hidden>Reconnecting to the class…</p>
+  </main>
+
+  <div id="reason-sheet" class="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="reason-title">
+      <h2 id="reason-title">What's wrong?</h2>
+      <p class="quiet-note">Nobody can see who pressed it.</p>
+      <button class="reason-button" data-reason="hear">I can't hear it</button>
+      <button class="reason-button" data-reason="read">I can't read it</button>
+      <button class="reason-button" data-reason="fast">It's too fast</button>
+      <button id="close-reason-button" class="link-button">Cancel</button>
+    </div>
+  </div>
+
+  <div id="moments-sheet" class="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="moments-title">
+      <h2 id="moments-title">My marked moments</h2>
+      <ul id="moments-list" class="moments-list"></ul>
+      <p id="moments-empty" class="quiet-note">Nothing marked yet. Tap "Mark this moment" when a part matters.</p>
+      <button id="close-moments-button" class="link-button">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/connection.js"></script>
+  <script src="/static/student.js"></script>
+</body>
+</html>

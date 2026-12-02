@@ -1,0 +1,10 @@
+{
+  "slide-01.png": "Today: first-order RC circuits. We cover charging, discharging and the time constant.",
+  "slide-02.png": "The current in a capacitor is C times dv/dt, so its voltage cannot jump instantly.",
+  "slide-03.png": "When charging, v of t is Vs times one minus e to the minus t over tau, and tau equals R times C.",
+  "slide-04.png": "With 10 kilo-ohm and 47 microfarad, tau is 0.47 seconds, so after one tau we have 3.16 volts.",
+  "slide-05.png": "When discharging, the voltage falls to 36.8 percent of V0 after one tau.",
+  "slide-06.png": "You have 60 seconds. Find tau, the voltage after one second, and the time to reach 99 percent.",
+  "slide-07.png": "Remember 63, 86, 95, 98 and 99 percent for one to five time constants.",
+  "slide-08.png": "Tau equals RC. Next week we move on to RL circuits."
+}

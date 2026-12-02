@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room screen · Screen in Your Hand</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="screen-page">
+  <main id="screen-stage" class="screen-stage" title="Click for full screen">
+    <img id="screen-slide" class="screen-slide" alt="Lecture slide" hidden>
+    <p id="screen-empty" class="screen-empty">Waiting for the lecturer to share the slides…</p>
+    <aside class="screen-join">
+      <div id="screen-qr" class="screen-qr"></div>
+      <div>
+        <p class="screen-join-title">Follow on your phone</p>
+        <p id="screen-url" class="screen-url"></p>
+      </div>
+    </aside>
+  </main>
+  <script src="/static/connection.js"></script>
+  <script src="/static/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecturer · Screen in Your Hand</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="lecturer-page">
+  <section id="key-gate" class="key-gate" hidden>
+    <h1>Lecturer dashboard</h1>
+    <p>Enter the lecturer key shown in the server window.</p>
+    <form id="key-form" class="key-form">
+      <input id="key-input" autocomplete="off" placeholder="Lecturer key" aria-label="Lecturer key">
+      <button class="primary-button">Open dashboard</button>
+    </form>
+    <p id="key-error" class="error-text" hidden>That key is wrong. Check the server window.</p>
+  </section>
+
+  <main id="dashboard" class="dashboard" hidden>
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Lecturer dashboard · v1</p>
+        <h1>Screen in Your Hand</h1>
+      </div>
+      <div class="join-card">
+        <div id="join-qr" class="join-qr" aria-label="QR code students scan to join"></div>
+        <div>
+          <p class="quiet-note">Students join at</p>
+          <p id="join-url" class="join-url">…</p>
+          <a href="/screen" target="_blank" rel="noopener" class="link-button">Open room screen ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="card checklist-card">
+      <h2>Before you start</h2>
+      <label><input type="checkbox" data-check="sharing"> Screen sharing on</label>
+      <label><input type="checkbox" data-check="captions"> Captions on</label>
+      <label><input type="checkbox" data-check="text-size"> Text at least 24 pt</label>
+    </section>
+
+    <section class="card live-card">
+      <h2>Live slide</h2>
+      <div class="live-preview">
+        <img id="live-preview-image" alt="Live slide" hidden>
+        <p id="live-empty" class="empty-message">Upload your slides below to start.</p>
+      </div>
+      <div class="live-controls">
+        <button id="previous-button" class="secondary-button">‹ Previous</button>
+        <span id="live-position" class="live-position">–</span>
+        <button id="next-button" class="secondary-button">Next ›</button>
+      </div>
+      <p class="quiet-note">Keyboard: ← and → also change the slide.</p>
+    </section>
+
+    <section id="signal-card" class="card signal-card">
+      <h2>Class signal</h2>
+      <div id="signal-light" class="signal-light" aria-hidden="true"></div>
+      <p id="signal-summary" class="signal-summary">All good</p>
+      <p id="signal-instruction" class="signal-instruction"></p>
+      <button id="dismiss-button" class="primary-button" hidden>Done</button>
+      <p id="signal-timer" class="quiet-note"></p>
+      <dl class="signal-numbers">
+        <div><dt>Students connected</dt><dd id="connected-count">0</dd></div>
+        <div><dt>Asked to slow down (last 60 s)</dt><dd id="recent-count">0</dd></div>
+        <div><dt>Needed to light up</dt><dd id="threshold-count">3</dd></div>
+      </dl>
+    </section>
+
+    <section class="card recap-card">
+      <h2>Recap these first</h2>
+      <ol id="recap-list" class="recap-list"></ol>
+      <p id="recap-empty" class="quiet-note">No slides marked yet.</p>
+      <button id="reset-button" class="link-button">Start a new session</button>
+    </section>
+
+    <section class="card slides-card">
+      <h2>Slides and captions</h2>
+      <p class="quiet-note">Export your slides as images (PowerPoint: File › Export › PNG) and upload them. Type a caption under any slide; students see it under that slide on their phone.</p>
+      <div class="upload-row">
+        <label class="secondary-button file-label">
+          Upload slide images
+          <input id="slide-files" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+        </label>
+        <button id="clear-button" class="link-button danger-link">Clear all slides</button>
+        <span id="upload-status" class="quiet-note"></span>
+      </div>
+      <ol id="slide-list" class="slide-list"></ol>
+    </section>
+  </main>
+
+  <script src="/static/connection.js"></script>
+  <script src="/static/lecturer.js"></script>
+</body>
+</html>

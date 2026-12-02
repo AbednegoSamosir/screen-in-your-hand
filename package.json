@@ -1,0 +1,20 @@
+{
+  "name": "screen-in-your-hand",
+  "version": "1.0.0",
+  "description": "Prototype v1: the lecture slide on every student's phone, with an anonymous Slow down button.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "online": "node server.js --online"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "cloudflared": "^0.7.3"
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: screen-in-your-hand
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: LECTURER_KEY
+        generateValue: true
+      - key: NODE_VERSION
+        value: "20"
